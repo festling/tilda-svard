@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilda Svärd – Portfolio</title>
+<meta name="description" content="Portfolio för Tilda Svärd: kommunikation, content och foto. Bläddra i tidningen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro">
+
+<div id="intro">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-loading">Ställer fram tidningen …</div>
+  <div class="intro-top">
+    <div class="intro-brand">TILDA SVÄRD</div>
+    <div class="intro-sub">Portfolio · Nr 01 · 2026</div>
+  </div>
+  <div class="intro-cta"><span class="intro-dot"></span>Klicka på tidningen för att öppna</div>
+  <button class="intro-skip" id="introSkip">Hoppa direkt till portfolion</button>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#" data-go="cover">TILDA SVÄRD <span>Portfolio 2026</span></a>
+  <nav class="links">
+    <a href="#" data-go="om">Om mig</a>
+    <a href="#" data-go="cv">CV</a>
+    <a href="#" data-go="work">Tidigare arbeten</a>
+    <a href="#" data-go="kontakt">Kontakt</a>
+    <button class="icon-btn" id="openOverview" aria-label="Visa alla sidor" title="Alla sidor">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="stage">
+  <div class="book-shift" id="bookShift">
+    <div class="flip-book" id="book"></div>
+    <button class="to-stage" id="toStage">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+      <span>Tillbaka till<br>piedestalen</span>
+    </button>
+    <div class="hint" id="hint" aria-hidden="true">
+      Håll in och dra i hörnet för att bläddra
+      <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 19H9v-2h6.6L5 6.4 6.4 5 17 15.6V9h2z"/></svg>
+    </div>
+  </div>
+</main>
+
+<footer class="controls">
+  <button class="ctl" id="prev" aria-label="Föregående sida">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+  </button>
+  <div class="where"><span id="section">Omslag</span><small id="pageNo">1 / 30</small></div>
+  <button class="ctl" id="next" aria-label="Nästa sida">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg>
+  </button>
+  <div class="spacer"></div>
+  <a class="pill" href="files/CV-Tilda-Svard.pdf" download>Ladda ner CV</a>
+  <a class="pill ghost" href="files/Portfolio-Tilda-Svard.pdf" download>Portfolio som PDF</a>
+  <button class="ctl" id="mute" aria-label="Ljud av eller på" title="Bläddringsljud">
+    <svg class="on" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4M14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6"/></svg>
+    <svg class="off" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm18.4 6.6L20 17l-3-3-3 3-1.4-1.4 3-3-3-3L14 8l3 3 3-3 1.4 1.4-3 3z"/></svg>
+  </button>
+</footer>
+
+<div class="overview" id="overview" hidden>
+  <div class="overview-head">
+    <h2>Alla sidor</h2>
+    <button class="ctl" id="closeOverview" aria-label="Stäng">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/></svg>
+    </button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<!-- Page templates: cover, CV spread, back cover -->
+<template id="tpl-cover">
+  <div class="sheet cover">
+    <img src="assets/photos/contact3.jpeg" alt="Tilda Svärd med en lila väska">
+    <div class="cover-top">
+      <div class="kicker"><span>Portfolio</span><span>Nr 01 · 2026</span></div>
+      <div class="masthead">SVÄRD</div>
+    </div>
+    <div class="cover-lines">
+      <div class="line"><b>Från idé</b><span>till färdigt innehåll</span></div>
+      <div class="line"><b>Foto &amp; film</b><span>Content för sociala medier</span></div>
+    </div>
+    <div class="cover-bottom">
+      <div>
+        <div class="name">Tilda Svärd</div>
+        <div class="role"><i>Kommunikation, content &amp; foto</i></div>
+      </div>
+      <div class="barcode"><span></span><small>tilda.svard@gmail.com</small></div>
+    </div>
+  </div>
+  <div class="peel"><span></span></div>
+</template>
+
+<template id="tpl-cv-left">
+  <div class="sheet paper cv">
+    <div class="cv-kicker">Meritförteckning</div>
+    <h2 class="cv-title">TILDA SVÄRD</h2>
+    <div class="cv-sub">Marknadskoordinator</div>
+    <h3>Erfarenhet</h3>
+    <div class="entry"><b>Kommunikations- och marknadsföringspraktikant</b><em>RE! Media Group | 2026</em><p>Drev Sobis TikTok i sex veckor: 102 000 visningar, +243 % profilvisningar och +387 % delningar. Producerade foto och film samt deltog i konceptarbete, kunduppdrag och kampanjplanering.</p></div>
+    <div class="entry"><b>Kommunikatör</b><em>Hallsbergs kommun | 2026</em><p>Produktion av informationsmaterial för olika kommunala verksamheter.</p></div>
+    <div class="entry"><b>Plikt Golf, grafisk profil och lanseringsevent</b><em>Plikt Golf | 2026</em><p>Tog fram ny grafisk profil och planerade lanseringseventet, med ansvar för tidsplan, inbjudningar och samordning.</p></div>
+    <div class="entry"><b>Marknadsföring på TikTok</b><em>Alive Festival | 2025</em><p>Planerade och producerade innehåll till TikTok, vilket bidrog till över 179 000 visningar, 4 800 gilla-markeringar och cirka 180 nya följare på några veckor.</p></div>
+    <div class="entry"><b>Innehållsproducent, Karriär och framtid</b><em>Örebro universitet | 2024–2025</em><p>Innehåll för Örebro universitets LinkedIn-konto ”Karriär och framtid”. Planering av innehåll, film, foto och redigering.</p></div>
+    <div class="entry"><b>E-handelsadministratör och sociala medier</b><em>A Retro Tale | 2022–2023</em><p>Webbpublicering, orderhantering, ansvar för kundtjänst, arbete i WordPress och Centra, utbildning av nya kollegor, samt plåtningar för hemsida och sociala medier.</p></div>
+    <div class="folio">CV</div>
+  </div>
+</template>
+
+<template id="tpl-cv-right">
+  <div class="sheet paper cv">
+    <h3>Utbildning</h3>
+    <div class="entry"><b>Strategisk kommunikation, kurser</b><em>Örebro universitet | HT 2026</em><p>Fördjupning inom content management och visuell kommunikation.</p></div>
+    <div class="entry"><b>Kandidatexamen i medier, kommunikation och PR, 180 hp</b><em>Örebro universitet | 2023–2026</em><p>Marknadskommunikation, kampanjplanering, organisationers kommunikation, PR, medielandskapet samt språklig och visuell kommunikation.</p></div>
+    <div class="entry"><b>Forskningsfronter inom influencer marketing, 7,5 hp</b><em>Högskolan i Gävle | 2024</em></div>
+    <div class="entry"><b>Fotoskolan Jönköping</b><em>June Folkhögskola | 2020–2021</em></div>
+    <h3>Färdigheter</h3>
+    <ul class="tags">
+      <li>Contentplanering</li><li>Kampanjplanering</li><li>Kommunikationsstrategi</li><li>Grafisk design</li>
+      <li>Adobe Photoshop</li><li>Adobe InDesign</li><li>Adobe Lightroom</li><li>Adobe Premiere Pro</li>
+      <li>CapCut</li><li>Canva</li><li>WordPress</li><li>CSS och HTML</li>
+      <li>Hootsuite</li><li>Centra och Salesforce</li><li>Microsoft Office</li><li>AI-verktyg</li>
+    </ul>
+    <div class="cv-cols">
+      <div>
+        <h3>Certifiering</h3>
+        <p>Meta Certified Digital Marketing Associate (100-101), påbörjad, 2026</p>
+      </div>
+      <div>
+        <h3>Språk</h3>
+        <p>Svenska, modersmål<br>Engelska, flytande<br>Spanska, grundläggande</p>
+      </div>
+      <div>
+        <h3>Körkort</h3>
+        <p>B-körkort</p>
+      </div>
+    </div>
+    <div class="cv-cta">
+      <a href="files/CV-Tilda-Svard.pdf" download>Ladda ner CV (PDF)</a>
+      <a href="mailto:tilda.svard@gmail.com">tilda.svard@gmail.com</a>
+    </div>
+    <div class="folio right">CV</div>
+  </div>
+</template>
+
+<template id="tpl-work-left">
+  <div class="sheet work-open">
+    <div class="work-kicker"><span>Portfolio</span><span>Erfarenheter &amp; projekt</span></div>
+    <h2 class="work-title">TIDIGARE<br>ARBETEN</h2>
+    <p class="work-lead">Ett urval av det jag har gjort: praktik på reklambyrå, uppdrag för restauranger, festival och e-handel, och egna projekt. Från strategi och koncept till foto, film och grafisk profil.</p>
+    <div class="folio light">Tidigare arbeten</div>
+  </div>
+</template>
+
+<template id="tpl-work-right">
+  <div class="sheet paper work-toc">
+    <h3>Innehåll</h3>
+    <a class="toc" href="#" data-go="re"><i>01</i><b>RE! Media Group</b><em>Praktik på reklambyrå · 2026</em><span data-page-of="re"></span></a>
+    <a class="toc" href="#" data-go="sobi"><i>02</i><b>Sobi</b><em>TikTok under praktiken på RE! · 2026</em><span data-page-of="sobi"></span></a>
+    <a class="toc" href="#" data-go="plikt"><i>03</i><b>Plikt Golf</b><em>Grafisk profil och lanseringsevent · 2026</em><span data-page-of="plikt"></span></a>
+    <a class="toc" href="#" data-go="sorella"><i>04</i><b>Sorella</b><em>Foto, TikToks och stories · 2026</em><span data-page-of="sorella"></span></a>
+    <a class="toc" href="#" data-go="alive"><i>05</i><b>Alive Festival</b><em>Strategi och innehåll för TikTok · 2025</em><span data-page-of="alive"></span></a>
+    <a class="toc" href="#" data-go="retro"><i>06</i><b>A Retro Tale</b><em>E-handel och sociala medier · 2022–2023</em><span data-page-of="retro"></span></a>
+    <a class="toc" href="#" data-go="nr12"><i>07</i><b>Tidning Nr 12</b><em>Egenproducerad modetidning</em><span data-page-of="nr12"></span></a>
+    <a class="toc" href="#" data-go="instagram"><i>08</i><b>Instagram</b><em>@svard.foto</em><span data-page-of="instagram"></span></a>
+    <a class="toc last" href="#" data-go="kontakt"><i>→</i><b>Kontakta mig</b><em>tilda.svard@gmail.com</em><span data-page-of="kontakt"></span></a>
+    <div class="folio right">Innehåll</div>
+  </div>
+</template>
+
+<template id="tpl-back">
+  <div class="sheet back">
+    <img src="assets/photos/cover.jpeg" alt="">
+    <div class="back-inner">
+      <div class="kicker"><span>Tack för att du bläddrade</span></div>
+      <div class="back-title">LÅT OSS<br>HÖRAS</div>
+      <div class="back-links">
+        <a href="mailto:tilda.svard@gmail.com">tilda.svard@gmail.com</a>
+        <a href="https://www.instagram.com/svard.foto/" target="_blank" rel="noopener">@svard.foto</a>
+        <a href="files/CV-Tilda-Svard.pdf" download>Ladda ner CV</a>
+      </div>
+      <div class="barcode"><span></span><small>Nr 01 · 2026</small></div>
+    </div>
+  </div>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="intro.js"></script>
+</body>
+</html>
